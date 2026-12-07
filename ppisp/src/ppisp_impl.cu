@@ -143,7 +143,11 @@ static_assert(sizeof(CRFPPISPChannelParams) == PPISP_CRF_PARAMS_PER_CHANNEL * si
 __device__ __forceinline__ float ppisp_warp_sum(float v) {
 #pragma unroll
     for (int offset = 16; offset > 0; offset >>= 1) {
+#if defined(USE_ROCM)
+        v += __shfl_down(v, offset, 32);
+#else
         v += __shfl_down_sync(0xffffffffu, v, offset);
+#endif
     }
     return v;
 }
