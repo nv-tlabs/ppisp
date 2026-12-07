@@ -103,15 +103,20 @@ def get_cuda_arch_flags():
     return fallback_archs, "multiple architectures (fallback)"
 
 
-# Get CUDA architecture flags
-arch_flags, detected_arch = get_cuda_arch_flags()
+if torch.version.hip:
+    # ROCm architecture flags come from PYTORCH_ROCM_ARCH
+    detected_arch = os.environ.get("PYTORCH_ROCM_ARCH")
+    nvcc_args = ["-O3", "-ffast-math", "-fno-finite-math-only", "-gline-tables-only"]
+else:
+    # Get CUDA architecture flags
+    arch_flags, detected_arch = get_cuda_arch_flags()
 
-nvcc_args = [
-    "-O3",
-    "--use_fast_math",
-]
-nvcc_args += ["-lineinfo", "--generate-line-info", "--source-in-ptx"]
-nvcc_args.extend(arch_flags)
+    nvcc_args = [
+        "-O3",
+        "--use_fast_math",
+    ]
+    nvcc_args += ["-lineinfo", "--generate-line-info", "--source-in-ptx"]
+    nvcc_args.extend(arch_flags)
 
 
 class CustomBuildExtension(BuildExtension):

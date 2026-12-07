@@ -52,6 +52,24 @@ Then install with the `--no-build-isolation` flag:
 pip install -r requirements.txt --no-build-isolation
 ```
 
+### AMD GPUs (ROCm)
+
+With a ROCm build of PyTorch, the extension builds for AMD GPUs. It needs the ROCm development
+packages, including hipCUB and rocThrust. Set `PYTORCH_ROCM_ARCH` to your GPU's architecture as reported by
+`rocminfo` (e.g. `gfx1100`):
+
+```bash
+PYTORCH_ROCM_ARCH=<arch> pip install . --no-build-isolation
+```
+
+If PyTorch uses ROCm from the `rocm-sdk` pip packages, point the build at a system ROCm install:
+
+```bash
+CPATH=/opt/rocm/include LIBRARY_PATH=/opt/rocm/lib PYTORCH_ROCM_ARCH=<arch> pip install . --no-build-isolation
+```
+
+Tested on RDNA3 (gfx1101). CDNA GPUs (gfx90a, gfx942, gfx950) build but are untested.
+
 ## Integration into Existing Radiance Field Reconstruction Pipelines
 
 ### Basic Usage

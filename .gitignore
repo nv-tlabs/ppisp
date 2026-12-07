@@ -10,3 +10,8 @@ __pycache__/
 # Shared object / dynamic library files
 *.so
 
+# Sources hipified during ROCm builds
+*.hip
+*_hip.cpp
+*_hip.h
+*_hip.cuh
